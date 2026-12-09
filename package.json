@@ -1,0 +1,18 @@
+{
+  "name": "worldiptv-news",
+  "private": true,
+  "type": "module",
+  "description": "Scheduled headline snapshots for WorldIPTV, served on GitHub Pages.",
+  "scripts": {
+    "news:sync": "tsx tools/news-sync.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsx": "^4.20.6",
+    "vitest": "^4.0.9"
+  }
+}
