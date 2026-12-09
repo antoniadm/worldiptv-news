@@ -5,7 +5,8 @@ name: Refresh news
 # stories, and publish the snapshots to GitHub Pages. Nothing is committed per run.
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # Off the top of the hour, when GitHub delays or drops scheduled runs.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
