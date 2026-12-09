@@ -150,7 +150,15 @@ export interface NewsEditionSnapshot {
   generatedAt: string;
   articles: NewsArticle[];
   clusters: StoryCluster[];
-  providers: { id: string; name: string; homepage: string; type: ProviderType; region?: string }[];
+  providers: {
+    id: string;
+    name: string;
+    homepage: string;
+    type: ProviderType;
+    region?: string;
+    /** The publisher's pages allow being shown inside the website (checked daily). */
+    embeddable?: boolean;
+  }[];
   health: FeedHealth[];
 }
 

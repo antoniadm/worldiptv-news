@@ -15,6 +15,7 @@
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
+import { allowsFraming } from '../packages/news/framing';
 import { maxFeedBytes, parseFeed } from '../packages/news/parser';
 import { toArticle } from '../packages/news/normalize';
 import { buildEditionSnapshot } from '../packages/news/pipeline';
@@ -56,7 +57,64 @@ interface FeedState {
   lastSuccessAt?: string;
   lastAttemptAt?: string;
 }
-type State = { version: 1; feeds: Record<string, FeedState> };
+/** Whether a publisher's pages may be shown inside the website, from its own headers. */
+interface FramingState {
+  allowed: boolean;
+  checkedAt: string;
+  url: string;
+  reason?: string;
+}
+type State = {
+  version: 1;
+  feeds: Record<string, FeedState>;
+  framing?: Record<string, FramingState>;
+};
+const framingRecheckMs = 24 * 60 * 60 * 1000;
+
+/**
+ * Reads the response headers of one current article page (first 8 KB only) and records
+ * whether X-Frame-Options / CSP frame-ancestors allow the in-site reader. Once a day per
+ * publisher; a failed check keeps the previous answer.
+ */
+async function checkFraming(
+  provider: NewsProvider,
+  articleUrl: string,
+  previous: FramingState | undefined,
+  now: number,
+): Promise<FramingState | undefined> {
+  const checkedAt = new Date(now).toISOString();
+  try {
+    const response = await safeGet(articleUrl, {
+      probe: true,
+      includeHttpErrors: true,
+      timeoutMs: 12000,
+      userAgent,
+      headers: { Accept: 'text/html' },
+    });
+    if (response.status < 200 || response.status >= 300)
+      return (
+        previous ?? {
+          allowed: false,
+          checkedAt,
+          url: articleUrl,
+          reason: `HTTP ${response.status}`,
+        }
+      );
+    if (!response.url.startsWith('https:'))
+      return { allowed: false, checkedAt, url: response.url, reason: 'not HTTPS' };
+    const header = (name: string) => response.headers?.[name] as string | string[] | undefined;
+    const allowed = allowsFraming({
+      xFrameOptions: header('x-frame-options'),
+      contentSecurityPolicy: header('content-security-policy'),
+    });
+    return { allowed, checkedAt, url: response.url, reason: allowed ? undefined : 'headers' };
+  } catch (error) {
+    console.warn(
+      `${provider.id}: framing check failed (${error instanceof Error ? error.message : error})`,
+    );
+    return previous;
+  }
+}
 
 async function readJson<T>(path: string, fallback: T): Promise<T> {
   try {
@@ -245,6 +303,32 @@ async function main() {
   console.log(`Fetching ${tasks.length} feeds from ${providers.length} providers…`);
   const results = await runPolitely(tasks);
 
+  // In-site reader permission: one current article per publisher, re-checked daily.
+  const framing = (state.framing ??= {});
+  const framingTasks = providers.flatMap((provider) => {
+    const known = framing[provider.id];
+    if (known && now - Date.parse(known.checkedAt) < framingRecheckMs) return [];
+    const article = results
+      .filter((result) => result.provider.id === provider.id)
+      .flatMap((result) => result.articles)
+      .filter((item) => item.url.startsWith('https:'))
+      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0];
+    if (!article) return [];
+    return [
+      {
+        host: new URL(article.url).hostname,
+        run: async () => {
+          const checked = await checkFraming(provider, article.url, known, now);
+          if (checked) framing[provider.id] = checked;
+        },
+      },
+    ];
+  });
+  if (framingTasks.length) {
+    await runPolitely(framingTasks);
+    console.log(`Checked in-site reader permission for ${framingTasks.length} publishers.`);
+  }
+
   const index: { id: string; generatedAt: string; articles: number; stories: number }[] = [];
   for (const edition of editions) {
     const inEdition = results.filter((result) => result.provider.editions.includes(edition.id));
@@ -254,6 +338,9 @@ async function main() {
       [...new Set(inEdition.map((result) => result.provider))],
       inEdition.map((result) => result.health),
       now,
+    );
+    snapshot.providers = snapshot.providers.map((provider) =>
+      framing[provider.id]?.allowed ? { ...provider, embeddable: true } : provider,
     );
     const previous = previousByEdition.get(edition.id);
     const collapsed =

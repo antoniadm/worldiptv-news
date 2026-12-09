@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { clusterArticles } from '../packages/news/clustering';
 import { deduplicate } from '../packages/news/deduplicate';
+import { allowsFraming } from '../packages/news/framing';
 import {
   canonicalUrl,
   mapCategories,
@@ -372,5 +373,39 @@ describe('editions and source permissions', () => {
     );
     expect(snapshot.providers.map((item) => item.id).sort()).toEqual(['a', 'b']);
     expect(snapshot.health.find((item) => !item.ok)?.error).toBe('HTTP 503');
+  });
+});
+
+describe('in-site reader permission', () => {
+  const site = ['https://world-iptv.lovable.app'];
+  it('allows pages without framing restrictions', () => {
+    expect(allowsFraming({}, site)).toBe(true);
+    expect(allowsFraming({ contentSecurityPolicy: "default-src 'self'" }, site)).toBe(true);
+  });
+  it('respects X-Frame-Options', () => {
+    expect(allowsFraming({ xFrameOptions: 'DENY' }, site)).toBe(false);
+    expect(allowsFraming({ xFrameOptions: 'SAMEORIGIN, SAMEORIGIN' }, site)).toBe(false);
+    expect(allowsFraming({ xFrameOptions: 'ALLOW-FROM https://example.org' }, site)).toBe(false);
+  });
+  it('respects CSP frame-ancestors', () => {
+    expect(allowsFraming({ contentSecurityPolicy: "frame-ancestors 'none'" }, site)).toBe(false);
+    expect(allowsFraming({ contentSecurityPolicy: "frame-ancestors 'self'" }, site)).toBe(false);
+    expect(
+      allowsFraming({ contentSecurityPolicy: 'frame-ancestors https://*.theverge.com' }, site),
+    ).toBe(false);
+    expect(allowsFraming({ contentSecurityPolicy: 'frame-ancestors *' }, site)).toBe(true);
+    expect(allowsFraming({ contentSecurityPolicy: 'frame-ancestors https:' }, site)).toBe(true);
+    expect(
+      allowsFraming(
+        { contentSecurityPolicy: "frame-ancestors 'self' https://*.lovable.app" },
+        site,
+      ),
+    ).toBe(true);
+    expect(
+      allowsFraming(
+        { contentSecurityPolicy: ['frame-ancestors *', "frame-ancestors 'self'"] },
+        site,
+      ),
+    ).toBe(false);
   });
 });

@@ -16,6 +16,10 @@ of the same story, ranks them and publishes one small JSON file per edition.
   characters) and a link back to the publisher are kept. Full article text
   (`content:encoded`) is never used. Images are linked from the feed, not copied.
 - No scraping, no Google News, no CORS proxies, no AI-generated text.
+- Once a day per publisher, the response headers of one current article page are read
+  (first 8 KB only) to record whether `X-Frame-Options` / CSP `frame-ancestors` allow
+  the page inside the WorldIPTV website. Only those publishers get the in-site
+  "Read here" view, which shows the publisher's own page unmodified.
 - Network access only to public addresses, with redirect, size and time limits.
 
 Source review and per-publisher notes: [`docs/NEWS_SOURCES.md`](docs/NEWS_SOURCES.md).
