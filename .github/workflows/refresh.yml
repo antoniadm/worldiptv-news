@@ -3,15 +3,18 @@ name: Refresh news
 # Every 15 minutes: fetch the permitted publisher feeds (each publisher only as often
 # as its own refresh interval allows, with conditional requests), group and rank the
 # stories, and publish the snapshots to GitHub Pages. Nothing is committed per run.
+# GitHub delays or drops scheduled runs in small repositories (one run in two days
+# here), so each run also starts the next one about ten minutes after it ends (job
+# "next"). The schedule stays as a backup that restarts the chain if it ever stops.
 on:
   schedule:
-    # Off the top of the hour, when GitHub delays or drops scheduled runs.
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
 
 permissions:
+  actions: write
   contents: write
   pages: write
   id-token: write
@@ -69,4 +72,26 @@ jobs:
             git add .github/last-refresh
             git commit -q -m 'Keep the news schedule active'
             git push -q
+          fi
+
+  # Starts the next refresh ~10 minutes after this one, unless one is already waiting
+  # (so the schedule and the chain never pile up runs). Public repositories run
+  # Actions for free; nothing here is paid.
+  next:
+    needs: refresh
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Wait, then start the next refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sleep 600
+          waiting=$(gh run list --workflow refresh.yml --limit 20 --json status --jq '[.[] | select(.status == "queued" or .status == "pending" or .status == "waiting" or .status == "requested")] | length')
+          if [ "$waiting" = "0" ]; then
+            gh workflow run refresh.yml --ref main
+          else
+            echo "A refresh is already waiting; not starting another."
           fi
