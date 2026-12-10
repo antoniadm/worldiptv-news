@@ -95,18 +95,20 @@ function decodeEntities(value: string) {
 /** Plain text from feed markup: tags and scripts removed, entities decoded, spaces collapsed. */
 export function plainText(value: string | undefined): string {
   if (!value) return '';
-  return decodeEntities(
-    value
-      .replace(/<(script|style|iframe|object)[\s\S]*?<\/\1>/gi, ' ')
-      .replace(/<br\s*\/?>|<\/p>/gi, ' ')
-      .replace(/<[^>]*>/g, ' '),
-  )
-    .replace(/<[^>]*>/g, ' ')
-    // Control characters from feeds are dropped on purpose.
-    // eslint-disable-next-line no-control-regex
-    .replace(/[\u0000-\u001f\u007f]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return (
+    decodeEntities(
+      value
+        .replace(/<(script|style|iframe|object)[\s\S]*?<\/\1>/gi, ' ')
+        .replace(/<br\s*\/?>|<\/p>/gi, ' ')
+        .replace(/<[^>]*>/g, ' '),
+    )
+      .replace(/<[^>]*>/g, ' ')
+      // Control characters from feeds are dropped on purpose.
+      // eslint-disable-next-line no-control-regex
+      .replace(/[\u0000-\u001f\u007f]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 /** A short teaser: whole sentences up to the limit, never the full article text. */
@@ -156,19 +158,73 @@ export function fold(value: string): string {
 const prefixes = (terms: string) => new RegExp(`(?:^|[^\\p{L}])(?:${terms})`, 'u');
 
 const categoryTerms: [ArticleCategory, RegExp][] = [
-  ['politics', prefixes('politic|govern|elect|parliament|πολιτικ|κυβερνησ|βουλη|εκλογ|κομμα')],
-  ['world', prefixes('world|international|global|europe|κοσμοσ|διεθν|ευρωπ|εξωτερικ')],
-  ['society', prefixes('society|social|crime|police|κοινωνι|αστυνομ|δικαιοσυν')],
-  ['business', prefixes('business|compan|market|επιχειρ|αγορ|εταιρ')],
-  ['economy', prefixes('econom|finance|inflation|money|οικονομ|χρηματ|τραπεζ|πληθωρισμ')],
-  ['technology', prefixes('tech|gadget|software|digital|internet|τεχνολογ|ψηφιακ')],
-  ['science', prefixes('scien|space|research|physics|επιστημ|διαστημ|ερευν')],
-  ['health', prefixes('health|medic|disease|υγει|ιατρ|νοσοκομ')],
-  ['environment', prefixes('environment|climate|weather|energy|περιβαλλ|κλιμα|καιρ|ενεργει')],
-  ['sports', prefixes('sport|football|soccer|basket|αθλητ|ποδοσφαιρ|μπασκετ|σπορ')],
-  ['entertainment', prefixes('entertain|celebr|showbiz|television|lifestyle|ψυχαγωγ|τηλεορασ')],
-  ['culture', prefixes('culture|arts?$|books?|music|film|cinema|πολιτισμ|βιβλι|μουσικ|κινηματογρ')],
-  ['regional', prefixes('regional|local|περιφερ|τοπικ|αυτοδιοικ')],
+  [
+    'politics',
+    prefixes(
+      'politic|polit|govern|gouvern|gobiern|elect|elez|parliament|parlament|πολιτικ|κυβερνησ|βουλη|εκλογ|κομμα',
+    ),
+  ],
+  [
+    'world',
+    prefixes(
+      'world|internation|internacional|global|europ|monde|mondo|mundo|ester|κοσμοσ|διεθν|ευρωπ|εξωτερικ',
+    ),
+  ],
+  [
+    'society',
+    prefixes(
+      'society|social|societe|societa|socied|crime|police|polizia|policia|faits divers|cronaca|sucesos|justice|giustizia|justicia|κοινωνι|αστυνομ|δικαιοσυν',
+    ),
+  ],
+  [
+    'business',
+    prefixes(
+      'business|compan|market|entrepris|impres|aziend|empres|bourse|borsa|bolsa|επιχειρ|αγορ|εταιρ',
+    ),
+  ],
+  [
+    'economy',
+    prefixes(
+      'econom|financ|finanz|inflation|inflazion|inflacion|money|οικονομ|χρηματ|τραπεζ|πληθωρισμ',
+    ),
+  ],
+  [
+    'technology',
+    prefixes('tech|tecnolog|gadget|software|digital|numerique|internet|τεχνολογ|ψηφιακ'),
+  ],
+  [
+    'science',
+    prefixes(
+      'scien|cienc|space|espace|spazio|espacio|research|recherche|ricerca|investigacion|physics|επιστημ|διαστημ|ερευν',
+    ),
+  ],
+  [
+    'health',
+    prefixes('health|sante|salute|salud|sanita|sanidad|medic|medec|disease|υγει|ιατρ|νοσοκομ'),
+  ],
+  [
+    'environment',
+    prefixes(
+      'environment|environnement|ambiente|climat|clima|weather|meteo|energ|planet|περιβαλλ|κλιμα|καιρ|ενεργει',
+    ),
+  ],
+  [
+    'sports',
+    prefixes('sport|deport|football|futbol|calcio|soccer|basket|αθλητ|ποδοσφαιρ|μπασκετ|σπορ'),
+  ],
+  [
+    'entertainment',
+    prefixes(
+      'entertain|celebr|showbiz|television|televis|spettacol|espectacul|lifestyle|ψυχαγωγ|τηλεορασ',
+    ),
+  ],
+  [
+    'culture',
+    prefixes(
+      'cultur|arts?$|books?|livres?|libri|libros?|music|musique|musica|film|cinem|πολιτισμ|βιβλι|μουσικ|κινηματογρ',
+    ),
+  ],
+  ['regional', prefixes('regional|region|local|provinc|comunidad|περιφερ|τοπικ|αυτοδιοικ')],
 ];
 
 /** Maps feed and item category labels to our fixed taxonomy (unknown labels are ignored). */

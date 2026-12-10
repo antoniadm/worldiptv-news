@@ -272,8 +272,51 @@ Attica has no dedicated local outlet in the registry, because national outlets c
 | straitstimes | The Straits Times | SG | newspaper | sg, world-en | 3/3/3 | none | unclear | enabled (phase 1) |
 | espn | ESPN | US | specialist | us | 1/1/1 | none | unclear | eligible (phase 2) |
 
+### France, Italy and Spain
+
+National editions `fr`, `it` and `es` (checked 2026-12-10). Each feed URL is on the publisher's own domain: linked from its home page, listed on its RSS page, or (where that page is built by script or refuses automated fetches) a conventional path confirmed by fetching. Story grouping and topic matching know French, Italian and Spanish function words and section names; dates such as "10/12/2026" are ignored when grouping, so same-day programme listings do not merge.
+
+| id | Name | Country / region | Type | Editions | Feeds rec/ver/total | Images (best feed) | Terms | Status |
+|---|---|---|---|---|---|---|---|---|
+| francetvinfo | franceinfo | FR | public-broadcaster | fr | 1/1/1 | enclosure | unclear | enabled (phase 1) |
+| france24fr | France 24 | FR | public-broadcaster | fr | 1/1/1 | media:thumbnail+enclosure | unclear | enabled (phase 1) |
+| rfifr | RFI | FR | public-broadcaster | fr | 1/1/1 | media:thumbnail+enclosure | unclear | enabled (phase 1) |
+| lemonde | Le Monde | FR | newspaper | fr | 1/1/1 | media:content | unclear | enabled (phase 1) |
+| lefigaro | Le Figaro | FR | newspaper | fr | 1/1/1 | media:content | unclear | enabled (phase 1) |
+| liberation | Libération | FR | newspaper | fr | 1/1/1 | none | unclear | enabled (phase 1) |
+| 20minutesfr | 20 Minutes | FR | newspaper | fr | 1/1/1 | enclosure | unclear | enabled (phase 1) |
+| huffpostfr | HuffPost France | FR | digital | fr | 1/1/1 | media:content | unclear | enabled (phase 1) |
+| ouestfrance | Ouest-France | FR | regional | fr | 1/1/1 | enclosure | unclear | enabled (phase 1) |
+| ladepeche | La Dépêche du Midi | FR | regional | fr | 1/1/1 | enclosure | unclear | enabled (phase 1) |
+| rainews | Rainews | IT | public-broadcaster | it | 1/1/1 | media:content | unclear | enabled (phase 1) |
+| ilsole24ore | Il Sole 24 Ore | IT | newspaper | it | 1/1/1 | enclosure | unclear | enabled (phase 1) |
+| repubblica | la Repubblica | IT | newspaper | it | 1/1/1 | none | unclear | enabled (phase 1) |
+| lastampa | La Stampa | IT | newspaper | it | 1/1/1 | enclosure | unclear | enabled (phase 1) |
+| ilfatto | Il Fatto Quotidiano | IT | newspaper | it | 1/1/1 | none | unclear | enabled (phase 1) |
+| internazionale | Internazionale | IT | digital | it | 1/1/1 | none | unclear | enabled (phase 1) |
+| agi | AGI | IT | agency | it | 0/3/3 | media:content+enclosure | unclear | off — feed quality |
+| ansa | ANSA | IT | agency | it | 1/1/1 | none | restricted | off — terms restricted |
+| corriere | Corriere della Sera | IT | newspaper | it | 0/0/1 | none | unclear | off — feed stale |
+| elpais | EL PAÍS | ES | newspaper | es | 1/1/1 | media:content | unclear | enabled (phase 1) |
+| elmundo | El Mundo | ES | newspaper | es | 1/1/1 | media:content+media:thumbnail | unclear | enabled (phase 1) |
+| 20minutoses | 20minutos | ES | newspaper | es | 1/1/1 | media:content+enclosure | unclear | enabled (phase 1) |
+| lavanguardia | La Vanguardia | ES | newspaper | es | 1/1/1 | media:content+enclosure | unclear | enabled (phase 1) |
+| europapress | Europa Press | ES | agency | es | 1/1/1 | enclosure | unclear | enabled (phase 1) |
+| eldiario | elDiario.es | ES | digital | es | 0/1/1 | media:content+media:thumbnail+enclosure | unclear | off — feed quality |
+| abces | ABC | ES | newspaper | es | 0/1/1 | media:content | unclear | off — feed quality |
+| rtve | RTVE Noticias | ES | public-broadcaster | es | 0/0/1 | none | unclear | off — feed stale |
+
+Euronews has French, Italian and Spanish feeds (`fr.euronews.com/rss` etc., verified, no images); they are pan-European rather than national and are left for language-specific world editions once those interfaces ship.
+
 ## Publishers not eligible (no feed, broken feed, poor feed quality, or restricted terms)
 
+- **ANSA** (`ansa`) — terms restricted. Its RSS page allows the feeds only for non-commercial use by individuals and non-profit organisations; any other use needs ANSA's written authorisation.
+- **AGI** (`agi`), **elDiario.es** (`eldiario`), **ABC** (`abces`) — feed quality. Descriptions carry the full article (median 2,400–6,400 chars); held back like other full-text feeds.
+- **Corriere della Sera** (`corriere`) — feed stale. The homepage feed answers but its newest item is from May 2024.
+- **RTVE Noticias** (`rtve`) — feed stale. The feed answers but its newest item is from June 2022; no current feed found.
+- **Il Post** — no feed. `/feed/` returns 403 to an identified bot User-Agent.
+- **Sky TG24** — feed quality. Its feed has no item dates.
+- **Adnkronos**, **El Confidencial**, **L'Express** — feed rejected. Their feeds declare a DOCTYPE, which the parser refuses (XML entity safety).
 - **ΑΠΕ-ΜΠΕ** (`amna`) — terms restricted. News agency whose wire is sold to subscribers. Site is a JavaScript single-page app (3 KB HTML shell); no `<link rel=alternate>` feed, /rss, /feed, /rss.xml return the same SPA shell. No public RSS found.
 - **NEWS 24/7** (`news247`) — no feed. No `<link rel=alternate>` on homepage. /feed/ and /rss return HTTP 403 to an identified bot User-Agent (WAF). Not usable without publisher allow-listing.
 - **iefimerida.gr** (`iefimerida`) — feed quality. Description contains the FULL article HTML (median ~4,000 chars). Must strip to first ~300 chars or keep disabled.

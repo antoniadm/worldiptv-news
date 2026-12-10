@@ -30,6 +30,9 @@ export const newsEditions: NewsEdition[] = [
   { id: 'ar', country: 'AR', language: 'en', scope: 'national' },
   { id: 'br', country: 'BR', language: 'en', scope: 'national' },
   { id: 'cr', country: 'CR', language: 'en', scope: 'national' },
+  { id: 'fr', country: 'FR', language: 'fr', scope: 'national' },
+  { id: 'it', country: 'IT', language: 'it', scope: 'national' },
+  { id: 'es', country: 'ES', language: 'es', scope: 'national' },
 ];
 
 export const editionById = (id: string) => newsEditions.find((edition) => edition.id === id);

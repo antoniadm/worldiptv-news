@@ -255,6 +255,50 @@ describe('story grouping', () => {
     expect(stories).toHaveLength(2);
   });
 
+  it('groups French, Italian and Spanish reports and ignores shared dates', () => {
+    const stories = clusterArticles([
+      article({
+        providerId: 'a',
+        language: 'fr',
+        title: 'Eisenkot nouveau Premier ministre d’Israël',
+      }),
+      article({
+        providerId: 'b',
+        language: 'fr',
+        title: 'Israël : Gadi Eisenkot succède à Netanyahou',
+      }),
+      article({ providerId: 'c', language: 'it', title: 'Sapori e colori del 10/12/2026' }),
+      article({ providerId: 'd', language: 'it', title: 'TG2 Post del 10/12/2026' }),
+      article({
+        providerId: 'e',
+        language: 'es',
+        title: 'Gadi Eisenkot gana las elecciones en Israel y destrona a Netanyahu',
+      }),
+      article({
+        providerId: 'f',
+        language: 'es',
+        title: 'Eisenkot gana en Israel: fin de la era Netanyahu',
+      }),
+    ]);
+    const sizes = (language: string) =>
+      stories
+        .filter((story) => story.articles[0].language === language)
+        .map((story) => story.articles.length)
+        .sort();
+    expect(sizes('fr')).toEqual([2]);
+    expect(sizes('it')).toEqual([1, 1]);
+    expect(sizes('es')).toEqual([2]);
+  });
+
+  it('maps French, Italian and Spanish section labels to topics', () => {
+    expect(mapCategories(['Politique'])).toContain('politics');
+    expect(mapCategories(['Cronaca'])).toContain('society');
+    expect(mapCategories(['Deportes'])).toContain('sports');
+    expect(mapCategories(['Santé'])).toContain('health');
+    expect(mapCategories(['Esteri'])).toContain('world');
+    expect(mapCategories(['Économie'])).toContain('economy');
+  });
+
   it('keeps languages and distant time windows apart', () => {
     const stories = clusterArticles([
       article({ providerId: 'a', title: 'Crete earthquake 5.2', publishedAt: at(1) }),

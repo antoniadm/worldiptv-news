@@ -23,7 +23,10 @@
     "ar": "Argentina",
     "br": "Brazil",
     "cr": "Costa Rica",
-    "hk": "Hong Kong"
+    "hk": "Hong Kong",
+    "fr": "France, French-language",
+    "it": "Italy, Italian-language",
+    "es": "Spain, Spanish-language"
   },
   "categories": [
     "top",
@@ -8760,6 +8763,1152 @@
           "notes": null
         }
       ]
+    },
+    {
+      "id": "francetvinfo",
+      "name": "franceinfo",
+      "homepage": "https://www.francetvinfo.fr/",
+      "country": "FR",
+      "language": "fr",
+      "type": "public-broadcaster",
+      "editions": [
+        "fr"
+      ],
+      "logo": null,
+      "attribution": "franceinfo",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.francetvinfo.fr/titres.rss",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 29,
+          "newestItem": "2026-12-10T22:15:52.000Z",
+          "images": "enclosure",
+          "descriptions": "summary",
+          "descriptionMedianChars": 185,
+          "language": null,
+          "encoding": "UTF-8",
+          "notes": "Listed on the publisher's RSS page."
+        }
+      ]
+    },
+    {
+      "id": "france24fr",
+      "name": "France 24",
+      "homepage": "https://www.france24.com/fr/",
+      "country": "FR",
+      "language": "fr",
+      "type": "public-broadcaster",
+      "editions": [
+        "fr"
+      ],
+      "logo": null,
+      "attribution": "France 24",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.france24.com/fr/rss",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 24,
+          "newestItem": "2026-12-10T21:28:16.000Z",
+          "images": "media:thumbnail+enclosure (22/24 items)",
+          "descriptions": "summary",
+          "descriptionMedianChars": 373,
+          "language": "fr",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "rfifr",
+      "name": "RFI",
+      "homepage": "https://www.rfi.fr/fr/",
+      "country": "FR",
+      "language": "fr",
+      "type": "public-broadcaster",
+      "editions": [
+        "fr"
+      ],
+      "logo": null,
+      "attribution": "RFI",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.rfi.fr/fr/rss",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 23,
+          "newestItem": "2026-12-10T22:03:24.000Z",
+          "images": "media:thumbnail+enclosure",
+          "descriptions": "summary",
+          "descriptionMedianChars": 358,
+          "language": "fr",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "lemonde",
+      "name": "Le Monde",
+      "homepage": "https://www.lemonde.fr/",
+      "country": "FR",
+      "language": "fr",
+      "type": "newspaper",
+      "editions": [
+        "fr"
+      ],
+      "logo": null,
+      "attribution": "Le Monde",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.lemonde.fr/rss/une.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 16,
+          "newestItem": "2026-12-10T20:20:06.000Z",
+          "images": "media:content",
+          "descriptions": "summary",
+          "descriptionMedianChars": 267,
+          "language": "fr",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "lefigaro",
+      "name": "Le Figaro",
+      "homepage": "https://www.lefigaro.fr/",
+      "country": "FR",
+      "language": "fr",
+      "type": "newspaper",
+      "editions": [
+        "fr"
+      ],
+      "logo": null,
+      "attribution": "Le Figaro",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.lefigaro.fr/rss/figaro_actualites.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 20,
+          "newestItem": "2026-12-10T22:24:49.000Z",
+          "images": "media:content (19/20 items)",
+          "descriptions": "summary",
+          "descriptionMedianChars": 183,
+          "language": "fr",
+          "encoding": "UTF-8",
+          "notes": "Listed on the publisher's RSS page."
+        }
+      ]
+    },
+    {
+      "id": "liberation",
+      "name": "Libération",
+      "homepage": "https://www.liberation.fr/",
+      "country": "FR",
+      "language": "fr",
+      "type": "newspaper",
+      "editions": [
+        "fr"
+      ],
+      "logo": null,
+      "attribution": "Libération",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 50,
+          "newestItem": "2026-12-10T21:41:30.000Z",
+          "images": "none",
+          "descriptions": "summary",
+          "descriptionMedianChars": 236,
+          "language": "fr",
+          "encoding": "UTF-8",
+          "notes": "Publisher's own domain; RSS index page is script-built, URL confirmed by fetching."
+        }
+      ]
+    },
+    {
+      "id": "20minutesfr",
+      "name": "20 Minutes",
+      "homepage": "https://www.20minutes.fr/",
+      "country": "FR",
+      "language": "fr",
+      "type": "newspaper",
+      "editions": [
+        "fr"
+      ],
+      "logo": null,
+      "attribution": "20 Minutes",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.20minutes.fr/feeds/rss-une.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 30,
+          "newestItem": "2026-12-10T20:22:12.000Z",
+          "images": "enclosure",
+          "descriptions": "summary",
+          "descriptionMedianChars": 193,
+          "language": "fr",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "huffpostfr",
+      "name": "HuffPost France",
+      "homepage": "https://www.huffingtonpost.fr/",
+      "country": "FR",
+      "language": "fr",
+      "type": "digital",
+      "editions": [
+        "fr"
+      ],
+      "logo": null,
+      "attribution": "HuffPost France",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.huffingtonpost.fr/rss/all_headline.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 20,
+          "newestItem": "2026-12-10T20:58:37.000Z",
+          "images": "media:content",
+          "descriptions": "summary",
+          "descriptionMedianChars": 160,
+          "language": "fr-FR",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "ouestfrance",
+      "name": "Ouest-France",
+      "homepage": "https://www.ouest-france.fr/",
+      "country": "FR",
+      "language": "fr",
+      "type": "regional",
+      "editions": [
+        "fr"
+      ],
+      "logo": null,
+      "attribution": "Ouest-France",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.ouest-france.fr/rss/une",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 10,
+          "newestItem": "2026-12-10T22:08:14.000Z",
+          "images": "enclosure",
+          "descriptions": "summary",
+          "descriptionMedianChars": 284,
+          "language": "fr",
+          "encoding": "UTF-8",
+          "notes": "Publisher's own domain; RSS index page is script-built, URL confirmed by fetching."
+        }
+      ]
+    },
+    {
+      "id": "ladepeche",
+      "name": "La Dépêche du Midi",
+      "homepage": "https://www.ladepeche.fr/",
+      "country": "FR",
+      "language": "fr",
+      "type": "regional",
+      "editions": [
+        "fr"
+      ],
+      "logo": null,
+      "attribution": "La Dépêche du Midi",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.ladepeche.fr/rss.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 100,
+          "newestItem": "2026-12-10T22:05:57.000Z",
+          "images": "enclosure",
+          "descriptions": "summary",
+          "descriptionMedianChars": 217,
+          "language": "fr",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "rainews",
+      "name": "Rainews",
+      "homepage": "https://www.rainews.it/",
+      "country": "IT",
+      "language": "it",
+      "type": "public-broadcaster",
+      "editions": [
+        "it"
+      ],
+      "logo": null,
+      "attribution": "Rainews",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.rainews.it/rss/tutti",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 40,
+          "newestItem": "2026-12-10T22:24:00.000Z",
+          "images": "media:content",
+          "descriptions": "summary",
+          "descriptionMedianChars": 150,
+          "language": "it-IT",
+          "encoding": "UTF-8",
+          "notes": "Publisher's own domain; RSS index page is script-built, URL confirmed by fetching."
+        }
+      ]
+    },
+    {
+      "id": "ilsole24ore",
+      "name": "Il Sole 24 Ore",
+      "homepage": "https://www.ilsole24ore.com/",
+      "country": "IT",
+      "language": "it",
+      "type": "newspaper",
+      "editions": [
+        "it"
+      ],
+      "logo": null,
+      "attribution": "Il Sole 24 Ore",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.ilsole24ore.com/rss/homepage.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 47,
+          "newestItem": "2026-12-10T22:18:32.000Z",
+          "images": "enclosure",
+          "descriptions": "summary",
+          "descriptionMedianChars": 189,
+          "language": "it-IT",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "repubblica",
+      "name": "la Repubblica",
+      "homepage": "https://www.repubblica.it/",
+      "country": "IT",
+      "language": "it",
+      "type": "newspaper",
+      "editions": [
+        "it"
+      ],
+      "logo": null,
+      "attribution": "la Repubblica",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 30,
+          "newestItem": "2026-12-10T21:50:06.000Z",
+          "images": "none",
+          "descriptions": "summary",
+          "descriptionMedianChars": 162,
+          "language": "it-it",
+          "encoding": "UTF-8",
+          "notes": "Publisher's own domain; RSS index page is script-built, URL confirmed by fetching."
+        }
+      ]
+    },
+    {
+      "id": "lastampa",
+      "name": "La Stampa",
+      "homepage": "https://www.lastampa.it/",
+      "country": "IT",
+      "language": "it",
+      "type": "newspaper",
+      "editions": [
+        "it"
+      ],
+      "logo": null,
+      "attribution": "La Stampa",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.lastampa.it/rss/copertina.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 59,
+          "newestItem": "2026-12-10T21:18:00.000Z",
+          "images": "enclosure",
+          "descriptions": "summary",
+          "descriptionMedianChars": 186,
+          "language": "it-IT",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "ilfatto",
+      "name": "Il Fatto Quotidiano",
+      "homepage": "https://www.ilfattoquotidiano.it/",
+      "country": "IT",
+      "language": "it",
+      "type": "newspaper",
+      "editions": [
+        "it"
+      ],
+      "logo": null,
+      "attribution": "Il Fatto Quotidiano",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.ilfattoquotidiano.it/feed/",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 25,
+          "newestItem": "2026-12-10T21:35:43.000Z",
+          "images": "none",
+          "descriptions": "summary",
+          "descriptionMedianChars": 533,
+          "language": "it-IT",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "internazionale",
+      "name": "Internazionale",
+      "homepage": "https://www.internazionale.it/",
+      "country": "IT",
+      "language": "it",
+      "type": "digital",
+      "editions": [
+        "it"
+      ],
+      "logo": null,
+      "attribution": "Internazionale",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.internazionale.it/sitemaps/rss.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 100,
+          "newestItem": "2026-12-10T16:23:42.000Z",
+          "images": "none",
+          "descriptions": "summary",
+          "descriptionMedianChars": 174,
+          "language": null,
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "agi",
+      "name": "AGI",
+      "homepage": "https://www.agi.it/",
+      "country": "IT",
+      "language": "it",
+      "type": "agency",
+      "editions": [
+        "it"
+      ],
+      "logo": null,
+      "attribution": "AGI",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": false,
+      "eligible": false,
+      "phase": null,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.agi.it/cronaca/rss.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "society"
+          ],
+          "verified": true,
+          "recommended": false,
+          "httpStatus": 200,
+          "items": 20,
+          "newestItem": "2026-12-10T19:24:32.000Z",
+          "images": "media:content+enclosure (19/20 items)",
+          "descriptions": "full-text",
+          "descriptionMedianChars": 2379,
+          "language": "it-it",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">). Description holds full article text (median 2379 chars) — truncate."
+        },
+        {
+          "url": "https://www.agi.it/estero/rss.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "world"
+          ],
+          "verified": true,
+          "recommended": false,
+          "httpStatus": 200,
+          "items": 20,
+          "newestItem": "2026-12-10T22:08:59.000Z",
+          "images": "media:content+enclosure",
+          "descriptions": "full-text",
+          "descriptionMedianChars": 3803,
+          "language": "it-it",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">). Description holds full article text (median 3803 chars) — truncate."
+        },
+        {
+          "url": "https://www.agi.it/politica/rss.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "politics"
+          ],
+          "verified": true,
+          "recommended": false,
+          "httpStatus": 200,
+          "items": 20,
+          "newestItem": "2026-12-10T21:36:48.000Z",
+          "images": "media:content+enclosure (19/20 items)",
+          "descriptions": "full-text",
+          "descriptionMedianChars": 4133,
+          "language": "it-it",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">). Description holds full article text (median 4133 chars) — truncate."
+        }
+      ]
+    },
+    {
+      "id": "ansa",
+      "name": "ANSA",
+      "homepage": "https://www.ansa.it/",
+      "country": "IT",
+      "language": "it",
+      "type": "agency",
+      "editions": [
+        "it"
+      ],
+      "logo": null,
+      "attribution": "ANSA",
+      "terms": {
+        "status": "restricted",
+        "url": "https://www.ansa.it/sito/static/ansa_rss.html",
+        "notes": "RSS page: feeds may be used for non-commercial purposes by individuals and non-profit organisations, for display in reader/aggregator software; any other use needs prior written authorisation (commerciale@ANSA.it). Off until ANSA agrees."
+      },
+      "enabled": false,
+      "eligible": false,
+      "phase": null,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.ansa.it/sito/ansait_rss.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 39,
+          "newestItem": "2026-12-10T21:59:58.000Z",
+          "images": "none",
+          "descriptions": "summary",
+          "descriptionMedianChars": 79,
+          "language": null,
+          "encoding": "UTF-8",
+          "notes": "Listed on https://www.ansa.it/sito/static/ansa_rss.html."
+        }
+      ]
+    },
+    {
+      "id": "elpais",
+      "name": "EL PAÍS",
+      "homepage": "https://elpais.com/",
+      "country": "ES",
+      "language": "es",
+      "type": "newspaper",
+      "editions": [
+        "es"
+      ],
+      "logo": null,
+      "attribution": "EL PAÍS",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 153,
+          "newestItem": "2026-12-10T22:23:16.000Z",
+          "images": "media:content (129/153 items)",
+          "descriptions": "summary",
+          "descriptionMedianChars": 157,
+          "language": "es",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "elmundo",
+      "name": "El Mundo",
+      "homepage": "https://www.elmundo.es/",
+      "country": "ES",
+      "language": "es",
+      "type": "newspaper",
+      "editions": [
+        "es"
+      ],
+      "logo": null,
+      "attribution": "El Mundo",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 26,
+          "newestItem": "2026-12-10T22:21:11.000Z",
+          "images": "media:content+media:thumbnail (22/26 items)",
+          "descriptions": "summary",
+          "descriptionMedianChars": 167,
+          "language": "es",
+          "encoding": "UTF-8",
+          "notes": "Publisher's own CDN (Unidad Editorial); RSS index page redirects, URL confirmed by fetching."
+        }
+      ]
+    },
+    {
+      "id": "20minutoses",
+      "name": "20minutos",
+      "homepage": "https://www.20minutos.es/",
+      "country": "ES",
+      "language": "es",
+      "type": "newspaper",
+      "editions": [
+        "es"
+      ],
+      "logo": null,
+      "attribution": "20minutos",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.20minutos.es/rss/",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 195,
+          "newestItem": "2026-12-10T22:07:23.000Z",
+          "images": "media:content+enclosure",
+          "descriptions": "summary",
+          "descriptionMedianChars": 146,
+          "language": null,
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "lavanguardia",
+      "name": "La Vanguardia",
+      "homepage": "https://www.lavanguardia.com/",
+      "country": "ES",
+      "language": "es",
+      "type": "newspaper",
+      "editions": [
+        "es"
+      ],
+      "logo": null,
+      "attribution": "La Vanguardia",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.lavanguardia.com/rss/home.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 142,
+          "newestItem": "2026-12-10T20:26:29.000Z",
+          "images": "media:content+enclosure",
+          "descriptions": "summary",
+          "descriptionMedianChars": 118,
+          "language": null,
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">)."
+        }
+      ]
+    },
+    {
+      "id": "europapress",
+      "name": "Europa Press",
+      "homepage": "https://www.europapress.es/",
+      "country": "ES",
+      "language": "es",
+      "type": "agency",
+      "editions": [
+        "es"
+      ],
+      "logo": null,
+      "attribution": "Europa Press",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": true,
+      "eligible": true,
+      "phase": 1,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.europapress.es/rss/rss.aspx",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": true,
+          "httpStatus": 200,
+          "items": 10,
+          "newestItem": "2026-12-10T21:53:04.000Z",
+          "images": "enclosure",
+          "descriptions": "summary",
+          "descriptionMedianChars": 309,
+          "language": "es-ES",
+          "encoding": "UTF-8",
+          "notes": "Listed on the publisher's RSS page."
+        }
+      ]
+    },
+    {
+      "id": "eldiario",
+      "name": "elDiario.es",
+      "homepage": "https://www.eldiario.es/",
+      "country": "ES",
+      "language": "es",
+      "type": "digital",
+      "editions": [
+        "es"
+      ],
+      "logo": null,
+      "attribution": "elDiario.es",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": false,
+      "eligible": false,
+      "phase": null,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.eldiario.es/rss/",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": false,
+          "httpStatus": 200,
+          "items": 108,
+          "newestItem": "2026-12-10T21:51:56.000Z",
+          "images": "media:content+media:thumbnail+enclosure (107/108 items)",
+          "descriptions": "full-text",
+          "descriptionMedianChars": 6390,
+          "language": "es",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">). Description holds full article text (median 6390 chars) — truncate."
+        }
+      ]
+    },
+    {
+      "id": "abces",
+      "name": "ABC",
+      "homepage": "https://www.abc.es/",
+      "country": "ES",
+      "language": "es",
+      "type": "newspaper",
+      "editions": [
+        "es"
+      ],
+      "logo": null,
+      "attribution": "ABC",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": false,
+      "eligible": false,
+      "phase": null,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://www.abc.es/rss/2.0/portada/",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": true,
+          "recommended": false,
+          "httpStatus": 200,
+          "items": 25,
+          "newestItem": "2026-12-10T22:06:59.000Z",
+          "images": "media:content (21/25 items)",
+          "descriptions": "full-text",
+          "descriptionMedianChars": 3749,
+          "language": "es-ES",
+          "encoding": "UTF-8",
+          "notes": "Linked from the home page (<link rel=\"alternate\">). Description holds full article text (median 3749 chars) — truncate."
+        }
+      ]
+    },
+    {
+      "id": "corriere",
+      "name": "Corriere della Sera",
+      "homepage": "https://www.corriere.it/",
+      "country": "IT",
+      "language": "it",
+      "type": "newspaper",
+      "editions": [
+        "it"
+      ],
+      "logo": null,
+      "attribution": "Corriere della Sera",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": false,
+      "eligible": false,
+      "phase": null,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://xml2.corriereobjects.it/rss/homepage.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": false,
+          "recommended": false,
+          "httpStatus": 200,
+          "items": 69,
+          "newestItem": "2024-05-13T06:07:52.000Z",
+          "images": "none",
+          "descriptions": "summary",
+          "descriptionMedianChars": 327,
+          "language": "it-IT",
+          "encoding": "UTF-8",
+          "notes": "Publisher's own domain; RSS index page is script-built, URL confirmed by fetching."
+        }
+      ],
+      "notes": "Homepage feed answers but its newest item is from May 2024; no current feed found."
+    },
+    {
+      "id": "rtve",
+      "name": "RTVE Noticias",
+      "homepage": "https://www.rtve.es/noticias/",
+      "country": "ES",
+      "language": "es",
+      "type": "public-broadcaster",
+      "editions": [
+        "es"
+      ],
+      "logo": null,
+      "attribution": "RTVE Noticias",
+      "terms": {
+        "status": "unclear",
+        "notes": "No explicit RSS reuse licence found on the publisher site; feed is publicly offered. Show headline + short summary + link back with attribution only; ask publisher before commercial use."
+      },
+      "enabled": false,
+      "eligible": false,
+      "phase": null,
+      "refreshMinutes": 15,
+      "feeds": [
+        {
+          "url": "https://api2.rtve.es/rss/temas_noticias.xml",
+          "format": "RSS 2.0",
+          "categories": [
+            "top"
+          ],
+          "verified": false,
+          "recommended": false,
+          "httpStatus": 200,
+          "items": 40,
+          "newestItem": "2022-06-09T23:05:00.000Z",
+          "images": "none",
+          "descriptions": "summary",
+          "descriptionMedianChars": 283,
+          "language": null,
+          "encoding": "UTF-8",
+          "notes": "Publisher's own domain; RSS index page is script-built, URL confirmed by fetching."
+        }
+      ],
+      "notes": "Feed answers but its newest item is from June 2022; no current feed found."
     }
   ]
 }

@@ -30,7 +30,13 @@ const stopwords = new Set(
     // Greek (folded)
     'ο η το οι τα του τησ των τον την στο στη στον στην στα στουσ στισ και να με σε για απο ' +
     'ειναι θα που ποιο ποια τι πωσ οτι ενα μια ενασ μετα πριν κατα προσ χωρισ ωσ αλλα ' +
-    'δεν μη ηδη τωρα σημερα αυριο χθεσ νεο νεα νεοσ βιντεο φωτο live δειτε τα πρωτα'
+    'δεν μη ηδη τωρα σημερα αυριο χθεσ νεο νεα νεοσ βιντεο φωτο live δειτε τα πρωτα ' +
+    // French, Italian and Spanish (folded)
+    'le la les de des du un une et en au aux pour par sur dans avec est sont ce cette qui que ' +
+    'ne pas plus il elle ils on son sa ses leur nous vous apres selon entre direct ' +
+    'lo gli il di del della dei delle da dal dalla con su per tra fra uno che non piu come ' +
+    'al alla nel nella sono ha anche dopo oggi ' +
+    'el los las del con por para que es son al se su sus mas como sobre tras ante hoy ultima hora'
   ).split(/\s+/),
 );
 
@@ -39,15 +45,19 @@ const tokenPattern = /[\p{L}\p{N}]+/gu;
 /** Prefix stemming (6 letters) is crude but effective for inflected Greek and for English. */
 const stem = (token: string) => (/^\d+$/.test(token) ? token : token.slice(0, 6));
 
+/** Dates ("10/12/2026", "10/12") name a day, not an event: two reports of the same day are not one story. */
+const datePattern = /(?<![\p{N}.,])\d{1,2}(?:([/.-])\d{1,2}\1\d{2,4}|\/\d{1,2})(?![\p{N}])/gu;
+const withoutDates = (text: string) => text.replace(datePattern, ' ');
+
 export function tokens(text: string): string[] {
-  return (fold(text).match(tokenPattern) ?? [])
+  return (fold(withoutDates(text)).match(tokenPattern) ?? [])
     .filter((token) => token.length > 1 && !stopwords.has(token))
     .map(stem);
 }
 
 /** Capitalised words not at the start of the headline, and numbers: cheap entity proxies. */
 export function anchors(title: string): Set<string> {
-  const words = title.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu) ?? [];
+  const words = withoutDates(title).match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu) ?? [];
   const found = new Set<string>();
   words.forEach((word, index) => {
     const isNumber = /^\d{2,}/.test(word);
