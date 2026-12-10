@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { clusterArticles } from '../packages/news/clustering';
 import { deduplicate } from '../packages/news/deduplicate';
 import { allowsFraming } from '../packages/news/framing';
+import { imageReachable, withoutBlockedImages } from '../packages/news/images';
 import {
   canonicalUrl,
   mapCategories,
@@ -407,5 +408,36 @@ describe('in-site reader permission', () => {
         site,
       ),
     ).toBe(false);
+  });
+});
+
+describe('publisher photos', () => {
+  it('counts a photo as loading only for a 2xx image answer', () => {
+    expect(imageReachable({ status: 200, contentType: 'image/jpeg' })).toEqual({ reachable: true });
+    expect(
+      imageReachable({ status: 200, contentType: 'image/webp; charset=binary' }).reachable,
+    ).toBe(true);
+    expect(imageReachable({ status: 403, contentType: 'text/html' })).toEqual({
+      reachable: false,
+      reason: 'HTTP 403',
+    });
+    // Hotlink protection often answers 200 with a page, or an SVG placeholder.
+    expect(imageReachable({ status: 200, contentType: 'text/html' }).reachable).toBe(false);
+    expect(imageReachable({ status: 200, contentType: 'image/svg+xml' }).reachable).toBe(false);
+  });
+  it('drops photos only for publishers found to refuse them', () => {
+    const photo = { url: 'https://img.example.org/a.jpg', source: 'media:content' as const };
+    const articles = [
+      { providerId: 'open', image: photo },
+      { providerId: 'closed', image: photo },
+      { providerId: 'unknown', image: photo },
+    ];
+    const at = '2026-12-11T00:00:00Z';
+    expect(
+      withoutBlockedImages(articles, {
+        open: { reachable: true, checkedAt: at, url: photo.url },
+        closed: { reachable: false, checkedAt: at, url: photo.url, reason: 'HTTP 403' },
+      }).map((article) => Boolean(article.image)),
+    ).toEqual([true, false, true]);
   });
 });

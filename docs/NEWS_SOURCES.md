@@ -23,6 +23,7 @@ This is evidence for the planned news aggregator: a scheduled GitHub Actions job
   - `inline-html (content:encoded only)`: the only image is inside the full-text body.
   - `non-standard <image>`: CBS only.
   - `partial`: fewer than half the items have an image.
+- **Photos that refuse to load elsewhere.** The app loads feed photos straight from the publisher, without a referrer. Once a day the news job tries one current photo per publisher the same way (first 4 KB only, `packages/news/images.ts`). A publisher that answers with an error or a page instead of a photo gets text tiles in the snapshots, so no screen waits on photos that will fail. On 11 Dec 2026 this applied to Japan Times, Cyprus Mail and Hindustan Times (28 publishers with photos checked).
 - **Limits.** This is one snapshot from the evening of 8 Dec 2026 (Europe/Athens). Item counts and freshness change. Re-run the check from the CI runner (Linux, OpenSSL) before go-live. One site, eleftheriaonline.gr, failed TLS only because of the Windows/schannel client used here.
 
 ## Reuters and AP: no open feeds

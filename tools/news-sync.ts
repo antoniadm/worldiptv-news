@@ -16,6 +16,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { allowsFraming } from '../packages/news/framing';
+import { imageReachable, withoutBlockedImages, type ImageCheck } from '../packages/news/images';
 import { maxFeedBytes, parseFeed } from '../packages/news/parser';
 import { toArticle } from '../packages/news/normalize';
 import { buildEditionSnapshot } from '../packages/news/pipeline';
@@ -68,6 +69,7 @@ type State = {
   version: 1;
   feeds: Record<string, FeedState>;
   framing?: Record<string, FramingState>;
+  images?: Record<string, ImageCheck>;
 };
 const framingRecheckMs = 24 * 60 * 60 * 1000;
 
@@ -111,6 +113,32 @@ async function checkFraming(
   } catch (error) {
     console.warn(
       `${provider.id}: framing check failed (${error instanceof Error ? error.message : error})`,
+    );
+    return previous;
+  }
+}
+
+/** Tries one current photo the way the app loads it: no referrer, first 4 KB only. */
+async function checkImage(
+  provider: NewsProvider,
+  imageUrl: string,
+  previous: ImageCheck | undefined,
+  now: number,
+): Promise<ImageCheck | undefined> {
+  const checkedAt = new Date(now).toISOString();
+  try {
+    const response = await safeGet(imageUrl, {
+      probe: true,
+      includeHttpErrors: true,
+      timeoutMs: 12000,
+      userAgent,
+      headers: { Accept: 'image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8' },
+    });
+    return { ...imageReachable(response), checkedAt, url: imageUrl };
+  } catch (error) {
+    // A network failure says nothing about the publisher's policy: keep what was known.
+    console.warn(
+      `${provider.id}: photo check failed (${error instanceof Error ? error.message : error})`,
     );
     return previous;
   }
@@ -329,6 +357,35 @@ async function main() {
     console.log(`Checked in-site reader permission for ${framingTasks.length} publishers.`);
   }
 
+  // Photo loading: one current photo per publisher, re-checked daily.
+  const images = (state.images ??= {});
+  const imageTasks = providers.flatMap((provider) => {
+    const known = images[provider.id];
+    if (known && now - Date.parse(known.checkedAt) < framingRecheckMs) return [];
+    const image = results
+      .filter((result) => result.provider.id === provider.id)
+      .flatMap((result) => result.articles)
+      .filter((item) => item.image?.url.startsWith('https:'))
+      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0]?.image;
+    if (!image) return [];
+    return [
+      {
+        host: new URL(image.url).hostname,
+        run: async () => {
+          const checked = await checkImage(provider, image.url, known, now);
+          if (checked) images[provider.id] = checked;
+        },
+      },
+    ];
+  });
+  if (imageTasks.length) {
+    await runPolitely(imageTasks);
+    const blocked = Object.entries(images).filter(([, check]) => !check.reachable);
+    console.log(
+      `Checked photo loading for ${imageTasks.length} publishers; ${blocked.length} refuse it${blocked.length ? ` (${blocked.map(([id]) => id).join(', ')})` : ''}.`,
+    );
+  }
+
   const index: { id: string; generatedAt: string; articles: number; stories: number }[] = [];
   for (const edition of editions) {
     const inEdition = results.filter((result) => result.provider.editions.includes(edition.id));
@@ -342,6 +399,7 @@ async function main() {
     snapshot.providers = snapshot.providers.map((provider) =>
       framing[provider.id]?.allowed ? { ...provider, embeddable: true } : provider,
     );
+    snapshot.articles = withoutBlockedImages(snapshot.articles, images);
     const previous = previousByEdition.get(edition.id);
     const collapsed =
       previous &&
