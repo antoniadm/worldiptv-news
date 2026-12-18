@@ -1,14 +1,16 @@
 name: Refresh news
 
-# Every 15 minutes: fetch the permitted publisher feeds (each publisher only as often
+# About every 30 minutes: fetch the permitted publisher feeds (each publisher only as often
 # as its own refresh interval allows, with conditional requests), group and rank the
 # stories, and publish the snapshots to GitHub Pages. Nothing is committed per run.
 # GitHub delays or drops scheduled runs in small repositories (one run in two days
-# here), so each run also starts the next one about ten minutes after it ends (job
+# here), so each run also starts the next one about 30 minutes after it ends (job
 # "next"). The schedule stays as a backup that restarts the chain if it ever stops.
+# Job "next" also deletes run records older than three days, so the Actions list
+# stays short (the published snapshots are not affected).
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -59,8 +61,27 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - id: deploy
+      # GitHub sometimes answers "No artifacts named github-pages were found" right
+      # after the upload (the artifact is not visible yet). Retry twice before failing.
+      - id: deploy1
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - name: Wait before retrying the deployment
+        if: steps.deploy1.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before the last deployment try
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        run: sleep 60
+      - id: deploy3
+        if: steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - id: deploy
+        name: Deployment address
+        run: echo "page_url=${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}" >> "$GITHUB_OUTPUT"
       # GitHub pauses schedules in public repos after 60 days without commits.
       - name: Keep the schedule active
         run: |
@@ -74,21 +95,33 @@ jobs:
             git push -q
           fi
 
-  # Starts the next refresh ~10 minutes after this one, unless one is already waiting
+  # Starts the next refresh ~30 minutes after this one, unless one is already waiting
   # (so the schedule and the chain never pile up runs). Public repositories run
   # Actions for free; nothing here is paid.
   next:
     needs: refresh
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
+      - name: Delete run records older than three days
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cutoff=$(date -u -d '3 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          ids=$(gh api "repos/$GH_REPO/actions/runs?status=completed&created=<$cutoff&per_page=100" --jq '.workflow_runs[].id' || true)
+          n=0
+          for id in $ids; do
+            gh api -X DELETE "repos/$GH_REPO/actions/runs/$id" >/dev/null && n=$((n + 1)) || true
+          done
+          echo "Deleted $n old run records."
       - name: Wait, then start the next refresh
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          sleep 600
+          sleep 1800
           waiting=$(gh run list --workflow refresh.yml --limit 20 --json status --jq '[.[] | select(.status == "queued" or .status == "pending" or .status == "waiting" or .status == "requested")] | length')
           if [ "$waiting" = "0" ]; then
             gh workflow run refresh.yml --ref main

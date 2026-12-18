@@ -5,7 +5,7 @@ GitHub Pages at <https://antoniadm.github.io/worldiptv-news/data/news/index.json
 
 ## What it does
 
-Every 15 minutes a GitHub Actions job fetches the publisher RSS/Atom feeds listed in
+About every 30 minutes a GitHub Actions job fetches the publisher RSS/Atom feeds listed in
 [`data/sources/news-providers.json`](data/sources/news-providers.json), groups reports
 of the same story, ranks them and publishes one small JSON file per edition.
 
