@@ -44,4 +44,10 @@ for (const name of ['news-state.json', 'news-report.json']) {
     console.log(`Skipping ${name}: ${error.message}`);
   }
 }
+try {
+  // The TV guide (see guide-sync.ts): kept as published until the next refresh.
+  await save('data/epg.json', await get('data/epg.json'));
+} catch (error) {
+  console.log(`Skipping the TV guide: ${error.message}`);
+}
 console.log(`Restored ${index.editions?.length ?? 0} editions.`);

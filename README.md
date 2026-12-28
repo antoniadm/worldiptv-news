@@ -27,7 +27,17 @@ Source review and per-publisher notes: [`docs/NEWS_SOURCES.md`](docs/NEWS_SOURCE
 **Publishers:** if you would like your feed removed or fetched differently, please
 open an issue and it will be handled promptly.
 
+## TV programme guide
+
+The same job publishes the programme guide of the Greek and Cypriot channels at
+<https://antoniadm.github.io/worldiptv-news/data/epg.json>. The website and the LG app
+read it from here, so new listings need no release. The listings source and the channel
+ids are in [`data/sources/guide-channels.json`](data/sources/guide-channels.json). It is
+asked every six hours; if it fails, the published guide stays.
+
 ## Maintenance
 
 The code is exported from the private WorldIPTV repository with
 `node tools/export-news-repo.mjs <this checkout>`; edit it there and export again.
+The workflow, `tools/restore-previous.mjs` and the TV guide (`tools/guide-sync.ts`, its
+channel list and its tests) live only here.

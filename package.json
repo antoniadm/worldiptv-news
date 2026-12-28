@@ -5,6 +5,7 @@
   "description": "Scheduled headline snapshots for WorldIPTV, served on GitHub Pages.",
   "scripts": {
     "news:sync": "tsx tools/news-sync.ts",
+    "guide:sync": "tsx tools/guide-sync.ts",
     "test": "vitest run"
   },
   "dependencies": {
