@@ -46,7 +46,11 @@ jobs:
         env:
           NEWS_OUTPUT_DIR: site/data/news
           NEWS_STATE_DIR: site/state
-      - name: Run the news pipeline tests
+      - name: Refresh the TV guide when it is due (every six hours)
+        run: npm run guide:sync
+        env:
+          GUIDE_OUTPUT_DIR: site/data
+      - name: Run the news and guide tests
         run: npm test
       - name: Add the landing page
         run: |
@@ -56,6 +60,7 @@ jobs:
           <!doctype html><meta charset="utf-8"><title>WorldIPTV news snapshots</title>
           <p>Headline snapshots for WorldIPTV: headline, short feed description and a link
           to the publisher. Index: <a href="data/news/index.json">data/news/index.json</a>.
+          TV programme guide: <a href="data/epg.json">data/epg.json</a>.
           Source: <a href="https://github.com/antoniadm/worldiptv-news">antoniadm/worldiptv-news</a>.</p>
           HTML
       - uses: actions/upload-pages-artifact@v3
